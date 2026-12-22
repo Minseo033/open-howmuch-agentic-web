@@ -1,0 +1,84 @@
+{
+  "brand": "Open-HowMuch Agentic Storefront",
+  "networks": [
+    {
+      "name": "open_howmuch_storefront",
+      "front_man": "howmuch_concierge",
+      "hocon": "./open_howmuch_storefront.network.json",
+      "description": "11,207개 착한가격업소 공개 스냅샷에서 지역·업종·메뉴·예산으로 매장을 찾고, 비교하고, 가격 통계를 내고, 이 페이지의 비교 목록에 담아 주는 오픈 에이전틱 스토어프런트입니다.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web-challenge-2027",
+        "good-price-stores"
+      ],
+      "sample_queries": [
+        "경기도 평택시 안중읍에서 8,000원 이하로 먹을 수 있는 한식집을 찾아줘",
+        "서울특별시 미용업 커트 가격은 보통 얼마야?",
+        "매장 id 3448과 id 3449의 메뉴와 가격을 비교해 줘",
+        "전라남도에서 칼국수 가격 통계를 알려줘",
+        "평택시에서 저렴한 한식집 2곳을 비교 목록에 담아줘",
+        "이 매장들에서 저녁 예약이나 배달 주문을 할 수 있어?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No partner sites are called. This network only uses its own registered site actions, and other agent sites call it through bridge/action-bridge.html after their visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "open_howmuch_storefront",
+    "front_man": "howmuch_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f6f43"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "open_howmuch_storefront",
+        "front_man": "howmuch_concierge",
+        "aliases": [
+          "open_howmuch_storefront",
+          "howmuch_concierge"
+        ],
+        "url": "open_howmuch_storefront"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_storefront_state",
+      "search_stores",
+      "get_store",
+      "compare_stores",
+      "summarize_prices",
+      "set_compare_list"
+    ]
+  }
+}

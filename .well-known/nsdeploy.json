@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "open_howmuch_storefront",
+      "front_man": "howmuch_concierge",
+      "aliases": [
+        "open_howmuch_storefront",
+        "howmuch_concierge"
+      ],
+      "url": "open_howmuch_storefront"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

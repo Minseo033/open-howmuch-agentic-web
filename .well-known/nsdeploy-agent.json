@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "open_howmuch_storefront",
+  "front_man": "howmuch_concierge",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

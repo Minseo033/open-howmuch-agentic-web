@@ -1,0 +1,15 @@
+{
+  "name": "open-howmuch-agentic-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Open-HowMuch Agentic Storefront — an Open Agentic Web Challenge 2027 MVP that publishes 11,207 Korean good-price stores as an agent network run in the visitor's browser.",
+  "license": "MIT",
+  "scripts": {
+    "build:network": "node tools/agentify/build_network.mjs open_howmuch_storefront.hocon --manifest agent-manifest.json",
+    "check:network": "node tools/agentify/build_network.mjs open_howmuch_storefront.hocon --manifest agent-manifest.json --check",
+    "serve": "node tools/agentify/serve_site.mjs . --port 8080",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "dataset": "python3 tools/build_dataset.py --snapshot ../stores-snapshot.json --out data/stores.js"
+  }
+}

@@ -1,0 +1,7 @@
+# Local scratch and downloads
+stores-snapshot.json
+*.log
+.DS_Store
+__pycache__/
+node_modules/
+.tmp/
